@@ -5,3 +5,11 @@ for r in $(oc api-resources --verbs=list,watch -o name); do
 done | sort -rn | head -20
 
 oc get apiservices | grep -v True
+
+topk(15,
+  histogram_quantile(0.99,
+    sum by (le, resource, group) (
+      rate(apiserver_request_duration_seconds_bucket{verb="LIST"}[5m])
+    )
+  )
+)
