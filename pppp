@@ -1,0 +1,7 @@
+for r in $(oc api-resources --verbs=list,watch -o name); do
+  s=$(date +%s)
+  if oc get "$r" -A --request-timeout=120s >/dev/null 2>&1; then st=ok; else st=FAIL; fi
+  echo "$(( $(date +%s) - s ))s $st $r"
+done | sort -rn | head -20
+
+oc get apiservices | grep -v True
