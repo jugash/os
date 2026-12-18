@@ -16,3 +16,10 @@ topk(15,
 
 oc get secret -n <argocd-ns> -l argocd.argoproj.io/secret-type=cluster \
   -o go-template='{{range .items}}{{.metadata.name}}: namespaces={{if .data.namespaces}}{{.data.namespaces | base64decode}}{{else}}<all>{{end}} clusterResources={{if .data.clusterResources}}{{.data.clusterResources | base64decode}}{{else}}<unset>{{end}}{{"\n"}}{{end}}'
+
+ARGOCD_HOST=<argocd-route-host>          # e.g. openshift-gitops-server-openshift-gitops.apps.<cluster>
+mkdir -p /projects/bin
+curl -sSLk -o /projects/bin/argocd "https://${ARGOCD_HOST}/download/argocd-linux-amd64"
+chmod +x /projects/bin/argocd
+export PATH=/projects/bin:$PATH
+argocd version --client
