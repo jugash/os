@@ -23,3 +23,7 @@ curl -sSLk -o /projects/bin/argocd "https://${ARGOCD_HOST}/download/argocd-linux
 chmod +x /projects/bin/argocd
 export PATH=/projects/bin:$PATH
 argocd version --client
+
+for g in $(cat exclude-candidates.txt); do
+  echo "== $g: $(oc api-resources --api-group="$g" --namespaced=true --verbs=list,watch -o name | wc -l) namespaced types"
+done
